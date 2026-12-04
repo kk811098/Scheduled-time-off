@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#061c23">
-  <meta name="description" content="水獺深海管理者排休月曆">
+  <meta name="description" content="排休月曆">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data:; connect-src https:; form-action 'none'; base-uri 'none'">
-  <title>水獺深海｜排休月曆</title>
+  <title>排休月曆</title>
   <!-- 上傳前填寫 Supabase 專案資料，只使用 Publishable key。 -->
   <script>
     window.calendarConfig = {
@@ -59,9 +59,11 @@ h1 { margin: 0; font-family: "Noto Serif TC", "PMingLiU", "Microsoft JhengHei", 
 .chevron { width: 8px; height: 8px; border: solid var(--ink); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .chevron.left { transform: rotate(225deg); }
 .settings { position: absolute; top: 10px; right: 10px; z-index: 2; }
-.settings summary { width: 41px; color: var(--mint); font-size: 1.45rem; cursor: pointer; list-style: none; }
+.settings summary { width: 41px; padding: 0; color: var(--mint); cursor: pointer; list-style: none; }
+.settings summary:hover, .settings[open] summary { background: #12363c; }
+.settings svg { display: block; }
 .settings summary::-webkit-details-marker { display: none; }
-.menu { position: absolute; right: 0; top: 47px; min-width: 160px; padding: 4px; background: #08262d; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px #021316b3; }
+.menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 160px; padding: 4px; background: #08262d; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px #021316b3; }
 .menu :is(button, a) { display: block; width: 100%; text-align: left; padding: 10px 12px; background: transparent; border: 0; border-radius: 6px; text-decoration: none; }
 .menu :is(button, a):hover { background: #164343; }
 .calendar-frame { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #08252b; }
@@ -112,6 +114,11 @@ dialog::backdrop { background: #020c10ac; }
 .form { display: grid; gap: 14px; }
 .field { display: grid; gap: 5px; }
 .field input, .field select { min-width: 0; width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: #061d23; }
+.account-field { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: #061d23; }
+.account-field:focus-within { outline: 2px solid var(--mint); outline-offset: 3px; }
+.account-field input { flex: 1; outline: none; border: 0; background: transparent; }
+.account-field input:focus-visible { outline: none; }
+.account-domain { flex: none; padding: 0 10px; border-left: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 .inline { display: flex; align-items: center; gap: 10px; }
 .hint { margin: 0; font-size: .85rem; }
 .people-list { display: grid; gap: 0; margin-top: 11px; }
@@ -130,11 +137,42 @@ dialog::backdrop { background: #020c10ac; }
 .mini .date-number { font-size: 1rem; }
 .mini .date-line { gap: 2px; }
 .mini .selected { background: #247361; }
+@media (min-width: 631px) {
+  .shell { width: min(100%, 1180px); padding-block: 12px; }
+  .shell:has(#calendar:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    height: min(100dvh, 760px);
+    min-height: 510px;
+  }
+  .banner { flex: none; min-height: 106px; gap: 5px; margin-bottom: 8px; }
+  h1 { font-size: clamp(1.9rem, 4vw, 2.4rem); }
+  .month-nav { grid-template-columns: 34px minmax(144px, auto) 34px; gap: 6px; }
+  .month-nav button { min-height: 34px; }
+  #month-label { font-size: 1.1rem; }
+  #calendar { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 7px; }
+  #calendar .calendar-frame { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  #calendar .weekdays span { padding-block: 6px; }
+  #days { grid-auto-rows: minmax(0, 1fr); }
+  #days :is(.day, .blank) { min-height: 0; }
+  #days .day { gap: 4px; padding-block: 5px; }
+  #days .date-number { font-size: 1.23rem; }
+  #days .chips { flex-wrap: nowrap; font-size: .84rem; }
+  .totals { gap: 6px 14px; margin-top: 0; padding: 7px 12px; }
+  .totals-list { flex: 1 1 200px; max-height: 3.65rem; overflow-y: auto; }
+}
+@media (min-width: 631px) and (max-height: 600px) {
+  .banner { min-height: 96px; }
+  #calendar .weekdays span { padding-block: 4px; }
+  #days .day { gap: 3px; padding-block: 4px; }
+  #days .date-number { font-size: 1.06rem; }
+  #days .chips { font-size: .78rem; }
+}
 @media (max-width: 630px) {
   .shell { padding-top: 8px; }
   .banner { min-height: 130px; background-position: 32% 54%; }
-  .settings { top: 6px; right: 6px; }
-  .settings summary { width: 36px; min-height: 36px; }
+  .settings { top: 7px; right: 7px; }
+  .settings summary { width: 44px; min-height: 44px; background: #071f26b8; }
   .day { padding-top: 8px; }
   .chips { gap: 3px; font-size: .78rem; }
   .totals { padding: 9px 10px; }
@@ -197,6 +235,68 @@ const DEFAULT_HOLIDAYS = [
   ['constitution', '12-24'],
   ['founding-next', '12-31', names.founding],
 ].map(([kind, date, name]) => holiday(2027, kind, `2027-${date}`, name));
+
+const fixedOriginalDays = {
+  founding: '01-01',
+  peace: '02-28',
+  children: '04-04',
+  labor: '05-01',
+  teachers: '09-28',
+  national: '10-10',
+  retrocession: '10-25',
+  constitution: '12-25',
+};
+const springNames = ['小年夜', '除夕', '農曆初一', '農曆初二', '農曆初三'];
+
+function lunarHolidayDates(year) {
+  if (year === 2027) return { newYear: '2027-02-06', dragon: '2027-06-09', autumn: '2027-09-15' };
+  const formatter = new Intl.DateTimeFormat('en-u-ca-chinese', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
+  if (formatter.resolvedOptions().calendar !== 'chinese') return {};
+  const days = { '1/1': 'newYear', '5/5': 'dragon', '8/15': 'autumn' };
+  const dates = {};
+  for (let day = 15; day <= 305 && Object.keys(dates).length < 3; day++) {
+    const date = new Date(Date.UTC(year, 0, day));
+    const parts = formatter.formatToParts(date);
+    const month = parts.find((part) => part.type === 'month')?.value;
+    const lunarDay = parts.find((part) => part.type === 'day')?.value;
+    const key = days[month + '/' + lunarDay];
+    if (key) dates[key] = date.toISOString().slice(0, 10);
+  }
+  return dates;
+}
+
+function includeOriginalHolidays(year, records) {
+  if (!records.length) return [];
+  const lunar = lunarHolidayDates(year);
+  const newYear = new Date(lunar.newYear);
+  const springOriginals = Object.fromEntries(springNames.flatMap((name, index) => {
+    if (!Number.isFinite(+newYear)) return [];
+    const date = new Date(+newYear + (index - 2) * 86400000).toISOString().slice(0, 10);
+    return [[date, name]];
+  }));
+  const springEntries = records.filter(({ id }) => id.startsWith(year + ':spring-'));
+  const springObserved = new Set(springEntries.map(({ date }) => date));
+  const displacedSpring = Object.keys(springOriginals).filter((date) => !springObserved.has(date));
+  const backupSpring = springEntries.filter(({ date }) => !springOriginals[date]).sort((a, b) => a.date.localeCompare(b.date));
+
+  return records.flatMap((entry) => {
+    const kind = entry.id.slice(String(year).length + 1);
+    let original = entry.originalDate ?? (Object.hasOwn(fixedOriginalDays, kind) ? year + '-' + fixedOriginalDays[kind] : null);
+    if (kind === 'founding-next') original = (year + 1) + '-01-01';
+    if (kind === 'qingming' && year === 2027) original ??= '2027-04-05';
+    if (kind === 'dragon' || kind === 'autumn') original ??= lunar[kind];
+    if (springEntries.includes(entry)) {
+      original ??= springOriginals[entry.date] ? entry.date : displacedSpring[backupSpring.indexOf(entry)];
+    }
+    const name = springOriginals[original] ?? entry.name;
+    if (!original || original === entry.date) return [{ ...entry, name, reference: 'original' }];
+    const originalId = kind === 'founding-next' ? (year + 1) + ':founding' : entry.id + ':original';
+    return [
+      { ...entry, name, reference: 'substitute', originalDate: original },
+      { id: originalId, name, date: original, reference: 'original' },
+    ];
+  });
+}
 
 const namedDays = [
   ['founding', /開國|元旦/],
@@ -308,14 +408,20 @@ function parseOfficialCalendar(csv, year) {
         return offset > 0 && offset <= 7 * 86400000 && !dates.has(row.date) && unnamedSubstitute.test(row.label);
       });
       const substitute = direction > 0 ? substitutes[0] : substitutes.at(-1);
-      if (!substitute) throw new Error(`缺少${names[kind]}補假日期`);
-      effective.push(substitute);
+      if (substitute) effective.push(substitute);
+      else if (kind === 'founding' && original.date.endsWith('01-01') && rowDay(original) === 6) effective.push(original);
+      else throw new Error(`缺少${names[kind]}補假日期`);
     }
     for (const row of effective) {
       const key = kind === 'founding' && row.date.endsWith('12-31') ? 'founding-next' : kind;
       const duplicate = result.some((entry) => entry.id === `${year}:${key}`);
       if (!duplicate) {
-        result.push(holiday(year, key, row.date, names[kind]));
+        const entry = holiday(year, key, row.date, names[kind]);
+        if (kind === 'qingming' || kind === 'dragon' || kind === 'autumn') {
+          const original = rows.find((item) => pattern.test(item.label) && !substituteDay.test(item.label));
+          if (original) entry.originalDate = original.date;
+        }
+        result.push(entry);
         dates.add(row.date);
       }
     }
@@ -327,10 +433,11 @@ function parseOfficialCalendar(csv, year) {
     dates.add(yearEnd.date);
   }
 
-  for (const row of observed) {
+  for (const row of rows.filter(({ dayOff }) => dayOff)) {
     if (dates.has(row.date) || !row.label || routineDay.test(row.label) || namedDays.some(([, pattern]) => pattern.test(row.label))) continue;
     // Future named holidays can be imported without changing the app. Ignore generic work-calendar notes.
-    if (!/紀念日|節|補假/.test(row.label) || /補班|補行上班|彈性放假/.test(row.label)) continue;
+    if (!/紀念日|節|補假/.test(row.label) || substituteDay.test(row.label) || springDay.test(row.label)
+      || /補班|補行上班|彈性放假|初[一二三]/.test(row.label)) continue;
     const label = row.label.replace(/[（(][^)）]*[)）]/g, '').replace(/補假$/, '').trim();
     if (!label || routineDay.test(label)) continue;
     const key = `other-${label.replace(/[\s、，,／/]/g, '')}`;
@@ -411,6 +518,8 @@ async function fetchHolidays(year) {
 }
 
 
+const loginDomain = "@scheduled.time.off";
+
 class CalendarError extends Error {
   constructor(message, status = 400) {
     super(message);
@@ -454,11 +563,12 @@ function calendarData(client) {
       readAll(() => select("holiday_years", "year,records,synced_at").order("year")),
       readAll(() => select("holiday_overrides", "id,name,day").order("id")),
     ]);
-    const official = years.some(({ year }) => year === 2027) ? [] : DEFAULT_HOLIDAYS;
-    const entries = new Map([...official, ...years.flatMap(({ records }) => records)].map((entry) => [entry.id, entry]));
+    const seeded = years.some(({ year }) => year === 2027) ? [] : includeOriginalHolidays(2027, DEFAULT_HOLIDAYS);
+    const synced = years.flatMap(({ year, records }) => includeOriginalHolidays(year, records));
+    const entries = new Map([...seeded, ...synced].map((entry) => [entry.id, entry]));
     for (const override of overrides) {
       const entry = entries.get(override.id);
-      entries.set(override.id, { id: override.id, name: entry?.name ?? override.name, date: override.day });
+      entries.set(override.id, { ...entry, id: override.id, name: entry?.name ?? override.name, date: override.day });
     }
     return {
       holidays: [...entries.values()],
@@ -540,10 +650,14 @@ function createCalendarApi(client, origin) {
   return async function calendarApi(path, body) {
     const [route, query] = path.split("?");
     if (route === "login") {
-      const { error } = await client.auth.signInWithPassword({ email: body.email.trim(), password: body.password });
+      const account = body.account.trim();
+      if (!account || account.length > 64 || /[@\s]/.test(account)) {
+        throw new CalendarError("請輸入 @ 前面的帳號。");
+      }
+      const { error } = await client.auth.signInWithPassword({ email: account + loginDomain, password: body.password });
       if (error?.status === 429) throw new CalendarError("登入嘗試過於頻繁，請稍後再試。", 429);
       if (error && ![400, 401, 403, 422].includes(error.status)) throw new CalendarError("暫時無法連線至 Supabase。", 502);
-      if (error) throw new CalendarError("電子郵件或密碼有誤。", 401);
+      if (error) throw new CalendarError("帳號或密碼有誤。", 401);
       if (!await isAdmin()) {
         await client.auth.signOut({ scope: "local" });
         throw new CalendarError("此帳號沒有管理權限。", 403);
@@ -586,6 +700,7 @@ const modalBody = byId("modal-body");
 const settings = byId("settings");
 const weekdays = ["一", "二", "三", "四", "五", "六", "日"];
 const segmenter = new Intl.Segmenter("zh-TW");
+const compactCalendar = matchMedia("(max-width: 800px)");
 const firstCharacter = (text) => [...segmenter.segment(text.trim())][0]?.segment ?? "";
 const pad = (number) => String(number).padStart(2, "0");
 let month = "2027-01";
@@ -693,7 +808,7 @@ function makeGrid(grid, monthValue, person = null) {
       const names = peopleByDay.get(date) ?? [];
       if (names.length) {
         const shortList = element("span", null, "chips");
-        const limit = matchMedia("(max-width: 630px)").matches ? 2 : 3;
+        const limit = compactCalendar.matches ? 2 : 3;
         shortList.append(...names.slice(0, limit).map(chip));
         if (names.length > limit) shortList.append(element("span", "+" + (names.length - limit), "more"));
         cell.append(shortList);
@@ -796,7 +911,8 @@ function showDate(day) {
   if (!records.length) list.append(element("p", "請先從右上角齒輪新增人員。", "muted"));
   const edit = element("div", null, "holiday-actions");
   for (const holiday of data.holidays.filter((entry) => entry.date === day)) {
-    edit.append(button("編輯雙薪日期 · " + holiday.name, "secondary", () => showHoliday(holiday)));
+    const detail = holiday.reference === "substitute" ? "（政府補假參考）" : holiday.reference === "original" ? "（國定假日原日）" : "";
+    edit.append(button("編輯雙薪日期 · " + holiday.name + detail, "secondary", () => showHoliday(holiday)));
   }
   openModal(day.slice(5).replace("-", "/") + " 排休", edit, list, doneAction());
 }
@@ -915,7 +1031,13 @@ function showHoliday(holiday) {
   input.required = true;
   input.min = "2027-01-01";
   input.value = holiday.date;
-  form.append(element("strong", holiday.name), field("雙薪日期", input), submitButtons("儲存", () => showDate(holiday.date)));
+  form.append(element("strong", holiday.name));
+  if (holiday.reference === "substitute") {
+    form.append(element("p", "政府補假參考。原日是 " + holiday.originalDate + "，實際補假日依勞雇約定。", "hint"));
+  } else if (holiday.reference === "original") {
+    form.append(element("p", "國定假日原日。原排工作且假日未調移時，經同意出勤適用雙薪。", "hint"));
+  }
+  form.append(field("雙薪日期", input), submitButtons("儲存", () => showDate(holiday.date)));
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (await saveOperation("holidays/override", { id: holiday.id, date: input.value }, () => {})) {
@@ -1031,6 +1153,7 @@ async function start() {
 }
 
 byId("weekday-head").append(...weekdays.map((weekday) => element("span", weekday)));
+byId("login-domain").textContent = loginDomain;
 byId("previous").addEventListener("click", () => loadMonth(offsetMonth(-1)));
 byId("next").addEventListener("click", () => loadMonth(offsetMonth(1)));
 byId("month-label").addEventListener("click", chooseMonth);
@@ -1042,7 +1165,7 @@ byId("login-form").addEventListener("submit", async (event) => {
   submit.disabled = true;
   status("login-status", "登入中…");
   try {
-    await api("login", { email: byId("login-email").value, password: byId("login-password").value });
+    await api("login", { account: byId("login-account").value, password: byId("login-password").value });
     byId("login-password").value = "";
     status("login-status");
     await showCalendar();
@@ -1065,7 +1188,7 @@ byId("close").addEventListener("click", () => { if (!activeWrite) dialog.close()
 dialog.addEventListener("cancel", (event) => { if (activeWrite) event.preventDefault(); });
 dialog.addEventListener("close", () => { ++modalVersion; });
 document.addEventListener("click", (event) => { if (settings.open && !settings.contains(event.target)) settings.open = false; });
-matchMedia("(max-width: 630px)").addEventListener("change", renderCalendar);
+compactCalendar.addEventListener("change", renderCalendar);
 start();
 
 </script>
@@ -1080,7 +1203,12 @@ start();
         <button id="next" aria-label="下個月"><span class="chevron"></span></button>
       </nav>
       <details class="settings" id="settings" hidden>
-        <summary title="管理設定" aria-label="管理設定"><span aria-hidden="true">⚙</span></summary>
+        <summary title="管理設定" aria-label="管理設定">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 3h2l.6 2.2 1.5.6 2-.9 2 2-.9 2 .6 1.5 2.2.6v2.8l-2.2.6-.6 1.5.9 2-2 2-2-.9-1.5.6L14 22h-2.8l-.6-2.2-1.5-.6-2 .9-2-2 .9-2-.6-1.5-2.2-.6v-2.8l2.2-.6.6-1.5-.9-2 2-2 2 .9 1.5-.6.6-2.2z" transform="translate(-.6 -.5)" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </summary>
         <div class="menu">
           <button id="manage">人員管理</button>
           <button id="sync">更新假日資料</button>
@@ -1092,7 +1220,13 @@ start();
     <section id="login" class="login-panel" aria-labelledby="login-heading" hidden>
       <h2 id="login-heading">管理者登入</h2>
       <form id="login-form" class="form">
-        <label class="field"><span>電子郵件</span><input id="login-email" type="email" autocomplete="username" required maxlength="254"></label>
+        <label class="field" for="login-account">
+          <span>帳號</span>
+          <span class="account-field">
+            <input id="login-account" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-domain" required maxlength="64">
+            <span id="login-domain" class="account-domain"></span>
+          </span>
+        </label>
         <label class="field"><span>密碼</span><input id="login-password" type="password" autocomplete="current-password" required maxlength="1024"></label>
         <button class="primary" type="submit">登入</button>
       </form>
