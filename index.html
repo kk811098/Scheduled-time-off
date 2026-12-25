@@ -1274,7 +1274,7 @@ async function start() {
       }
       if (!window.supabase) throw new Error("暫時無法載入 Supabase 登入元件。");
       remoteApi = createCalendarApi(window.supabase.createClient(url.origin, config.key, {
-        auth: { storage: window.sessionStorage, detectSessionInUrl: false },
+        auth: { storage: window.localStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
       }), url.origin);
     }
     const session = await api("session");
